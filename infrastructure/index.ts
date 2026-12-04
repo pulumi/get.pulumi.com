@@ -182,34 +182,37 @@ const uploadPolicyReleaseEcrAuthorizationTokenStatement: aws.iam.PolicyStatement
 interface RepoInfo {
     name: string,
     about?: string,
+    // The Sync READMEs workflow in pulumi/pulumi-docker-containers owns this repository's
+    // description and about text, so the stack sets them only on creation.
+    readmeSynced?: boolean,
 }
 
 const repositoryNames: RepoInfo[] = [
     { name: "esc", about: "Pulumi ESC container"},
-    { name: "pulumi", about: "Pulumi CLI container"},
-    { name: "pulumi-dotnet", about: "Pulumi CLI container for dotnet"},
+    { name: "pulumi", about: "Pulumi CLI container", readmeSynced: true },
+    { name: "pulumi-dotnet", about: "Pulumi CLI container for dotnet", readmeSynced: true },
     { name: "pulumi-dotnet-6.0", about: "Pulumi CLI container for dotnet 6.0"},
-    { name: "pulumi-dotnet-8.0", about: "Pulumi CLI container for dotnet 8.0"},
-    { name: "pulumi-dotnet-9.0", about: "Pulumi CLI container for dotnet 9.0"},
-    { name: "pulumi-dotnet-10.0", about: "Pulumi CLI container for dotnet 10.0"},
-    { name: "pulumi-go", about: "Pulumi CLI container for Go"},
-    { name: "pulumi-nodejs", about: "Pulumi CLI container for NodeJS"},
+    { name: "pulumi-dotnet-8.0", about: "Pulumi CLI container for dotnet 8.0", readmeSynced: true },
+    { name: "pulumi-dotnet-9.0", about: "Pulumi CLI container for dotnet 9.0", readmeSynced: true },
+    { name: "pulumi-dotnet-10.0", about: "Pulumi CLI container for dotnet 10.0", readmeSynced: true },
+    { name: "pulumi-go", about: "Pulumi CLI container for Go", readmeSynced: true },
+    { name: "pulumi-nodejs", about: "Pulumi CLI container for NodeJS", readmeSynced: true },
     { name: "pulumi-nodejs-18", about: "Pulumi CLI container for NodeJS 18"},
     { name: "pulumi-nodejs-20", about: "Pulumi CLI container for NodeJS 20"},
-    { name: "pulumi-nodejs-22", about: "Pulumi CLI container for NodeJS 22"},
+    { name: "pulumi-nodejs-22", about: "Pulumi CLI container for NodeJS 22", readmeSynced: true },
     { name: "pulumi-nodejs-23", about: "Pulumi CLI container for NodeJS 23"},
-    { name: "pulumi-nodejs-24", about: "Pulumi CLI container for NodeJS 24"},
-    { name: "pulumi-nodejs-26", about: "Pulumi CLI container for NodeJS 26"},
-    { name: "pulumi-python", about: "Pulumi CLI container for Python"},
+    { name: "pulumi-nodejs-24", about: "Pulumi CLI container for NodeJS 24", readmeSynced: true },
+    { name: "pulumi-nodejs-26", about: "Pulumi CLI container for NodeJS 26", readmeSynced: true },
+    { name: "pulumi-python", about: "Pulumi CLI container for Python", readmeSynced: true },
     { name: "pulumi-python-3.9", about: "Pulumi CLI container for Python 3.9"},
-    { name: "pulumi-python-3.10", about: "Pulumi CLI container for Python 3.10"},
-    { name: "pulumi-python-3.11", about: "Pulumi CLI container for Python 3.11"},
-    { name: "pulumi-python-3.12", about: "Pulumi CLI container for Python 3.12"},
-    { name: "pulumi-python-3.13", about: "Pulumi CLI container for Python 3.13"},
-    { name: "pulumi-python-3.14", about: "Pulumi CLI container for Python 3.14"},
-    { name: "pulumi-base", about: "Pulumi CLI container base"},
-    { name: "pulumi-provider-build-environment"},
-    { name: "pulumi-java", about: "Pulumi CLI container for Java"},
+    { name: "pulumi-python-3.10", about: "Pulumi CLI container for Python 3.10", readmeSynced: true },
+    { name: "pulumi-python-3.11", about: "Pulumi CLI container for Python 3.11", readmeSynced: true },
+    { name: "pulumi-python-3.12", about: "Pulumi CLI container for Python 3.12", readmeSynced: true },
+    { name: "pulumi-python-3.13", about: "Pulumi CLI container for Python 3.13", readmeSynced: true },
+    { name: "pulumi-python-3.14", about: "Pulumi CLI container for Python 3.14", readmeSynced: true },
+    { name: "pulumi-base", about: "Pulumi CLI container base", readmeSynced: true },
+    { name: "pulumi-provider-build-environment", readmeSynced: true },
+    { name: "pulumi-java", about: "Pulumi CLI container for Java", readmeSynced: true },
     { name: "pulumi-kubernetes-operator", about: 
         "The Pulumi Kubernetes Operator is an extension pattern that enables Kubernetes users to create a Stack as a first-class API resource, and use the StackController to drive the updates of the Stack until success.\n\n" +
         "Deploying Pulumi Stacks in Kubernetes provides the capability to build out CI/CD and automation systems into your clusters, creating native support to manage your infrastructure alongside your Kubernetes workloads."
@@ -226,7 +229,10 @@ const repos = repositoryNames.map(repoInfo =>
                 input: "pulumi_repo_logo.png",
             }).then(invoke => invoke.result),
         }
-    }, { provider: awsUsEast1 }) // Public repos have to be in us-east-1
+    }, {
+        provider: awsUsEast1, // Public repos have to be in us-east-1
+        ignoreChanges: repoInfo.readmeSynced ? ["catalogData.description", "catalogData.aboutText"] : [],
+    })
 );
 
 const uploadPolicyReleaseEcrUploadImageStatement: aws.iam.PolicyStatement = {
@@ -241,6 +247,8 @@ const uploadPolicyReleaseEcrUploadImageStatement: aws.iam.PolicyStatement = {
         "ecr-public:InitiateLayerUpload",
         "ecr-public:UploadLayerPart",
         "ecr-public:PutImage",
+        // Lets the Sync READMEs workflow in pulumi/pulumi-docker-containers update repository descriptions.
+        "ecr-public:PutRepositoryCatalogData",
     ],
     Resource: repos.map(repo => repo.arn),
 };
