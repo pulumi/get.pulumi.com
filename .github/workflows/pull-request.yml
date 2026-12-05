@@ -16,6 +16,8 @@ jobs:
 
   preview:
     name: Preview
+    # Fork PRs get no OIDC token, so ESC auth can't succeed.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       id-token: write
