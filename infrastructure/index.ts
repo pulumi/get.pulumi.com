@@ -185,7 +185,6 @@ interface RepoInfo {
 }
 
 const repositoryNames: RepoInfo[] = [
-    { name: "esc", about: "Pulumi ESC container"},
     { name: "pulumi", about: "Pulumi CLI container"},
     { name: "pulumi-dotnet", about: "Pulumi CLI container for dotnet"},
     { name: "pulumi-dotnet-6.0", about: "Pulumi CLI container for dotnet 6.0"},
