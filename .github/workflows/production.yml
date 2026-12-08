@@ -41,6 +41,9 @@ jobs:
     - uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7
       with:
         command: up
+        # Refresh first, so ignored properties (like the ECR catalog text the README sync writes) are
+        # carried over from what's live, not from stale state.
+        refresh: true
         stack-name: "pulumi/get-pulumi-com/production"
         work-dir: infrastructure
       env:
