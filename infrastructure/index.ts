@@ -214,6 +214,7 @@ const repositoryNames: RepoInfo[] = [
         "The Pulumi Kubernetes Operator is an extension pattern that enables Kubernetes users to create a Stack as a first-class API resource, and use the StackController to drive the updates of the Stack until success.\n\n" +
         "Deploying Pulumi Stacks in Kubernetes provides the capability to build out CI/CD and automation systems into your clusters, creating native support to manage your infrastructure alongside your Kubernetes workloads."
     },
+    { name: "pulumi-yaml", about: "Pulumi CLI container for YAML"},
 ]
 
 const repos = repositoryNames.map(repoInfo =>
