@@ -42,7 +42,6 @@ jobs:
           "pulumi-language-nodejs" \
           "pulumi-language-python" \
           "pulumi-language-python-exec" \
-          "pulumi-language-yaml" \
           "pulumi-resource-pulumi-nodejs" \
           "pulumi-resource-pulumi-python"; do
           if test -s "$f" -a -r "$f" -a -x "$f"; then
