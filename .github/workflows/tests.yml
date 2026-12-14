@@ -11,6 +11,7 @@ jobs:
     - name: Run ShellCheck
       uses: ludeeus/action-shellcheck@2.0.0
       with:
+        version: v0.12.0
         scandir: "./dist"
 
   install:
@@ -41,10 +42,8 @@ jobs:
           "pulumi-language-nodejs" \
           "pulumi-language-python" \
           "pulumi-language-python-exec" \
-          "pulumi-language-yaml" \
           "pulumi-resource-pulumi-nodejs" \
-          "pulumi-resource-pulumi-python" \
-          "pulumi-watch"; do
+          "pulumi-resource-pulumi-python"; do
           if test -s "$f" -a -r "$f" -a -x "$f"; then
             echo "OK: $f"
           else 

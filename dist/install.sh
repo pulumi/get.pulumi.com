@@ -313,7 +313,7 @@ if download_tarball; then
     if [ -d "${EXTRACT_DIR}/pulumi/bin" ]; then
         mv "${EXTRACT_DIR}/pulumi/bin" "${PULUMI_INSTALL_ROOT}/"
     else
-        cp -r "${EXTRACT_DIR}/pulumi/." "${PULUMI_INSTALL_ROOT}/bin/"
+        cp -R "${EXTRACT_DIR}/pulumi/." "${PULUMI_INSTALL_ROOT}/bin/"
     fi
 
     rm -f "${TARBALL_DEST}"

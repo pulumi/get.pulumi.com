@@ -25,7 +25,7 @@ jobs:
     steps:
     - name: Fetch secrets from ESC
       id: esc-secrets
-      uses: pulumi/esc-action@8afe12bb7bb3df0a599e5309ee429ff1079ba85f # v3
+      uses: pulumi/esc-action@b061167a29bad21ea5ff1fca900addb89227c49b # v3
     - if: github.base_ref == 'production'
       run: |
           echo "AWS_ROLE_TO_ASSUME=${{ steps.esc-secrets.outputs.AWS_ROLE_TO_ASSUME_PRODUCTION }}" >> $GITHUB_ENV
@@ -40,7 +40,7 @@ jobs:
     - run: yarn install
       working-directory: infrastructure
     - if: github.base_ref == 'production'
-      uses: pulumi/actions@8e5e406f4007fca908480587cb9893c07090f58d # v7
+      uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7
       with:
         command: preview
         work-dir: infrastructure
@@ -48,7 +48,7 @@ jobs:
       env:
           PULUMI_ACCESS_TOKEN: ${{ steps.esc-secrets.outputs.PULUMI_ACCESS_TOKEN }}
     - if: github.base_ref == 'master'
-      uses: pulumi/actions@8e5e406f4007fca908480587cb9893c07090f58d # v7
+      uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7
       with:
         command: preview
         work-dir: infrastructure
