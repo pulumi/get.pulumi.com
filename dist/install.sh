@@ -1,4 +1,9 @@
 #!/bin/sh
+{
+# The rest of this script is one group in braces. A shell reads a group up to its
+# closing brace before it runs any of it. Piped in from curl, a download that
+# stops early is then a syntax error and nothing runs. Read line by line, the
+# shell would run the part that arrived.
 set -e
 
 RESET="\\033[0m"
@@ -397,3 +402,4 @@ if [ "$EXTRA_INSTALL_STEP" != "" ]; then
     say_white "${EXTRA_INSTALL_STEP}"
 fi
 say_green "+ Get started with Pulumi: https://www.pulumi.com/docs/quickstart"
+}
